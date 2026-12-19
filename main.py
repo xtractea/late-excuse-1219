@@ -1,9 +1,12 @@
-"""One-line excuse for being late to work (max 160 characters)."""
+"""One-line excuse for being late to work (max 160 characters).
+
+Culprit, loot and ransom are kept apart so the punchline assembles last.
+"""
 import os
 
 
 class Excuse:
-    """A hostage negotiation, but the hostage is footwear."""
+    """A hostage negotiation, except the hostage is footwear."""
 
     def __init__(self):
         self.culprit = "my neighbor's Roomba"
@@ -11,9 +14,9 @@ class Excuse:
         self.ransom = "bring more dust, come alone"
 
     def render(self):
-        text = (f"Sorry I'm late: {self.culprit} escaped with {self.loot}, "
+        text = (f"Sorry I'm late: {self.culprit} made off with {self.loot}, "
                 f"and the ransom note only said '{self.ransom}.'")
-        if len(text) > 160:
+        if len(text) > 160 or "\n" in text:
             raise ValueError(f"excuse too long: {len(text)}")
         return text
 
@@ -23,6 +26,7 @@ class Excuse:
         if os.path.isdir("/output"):
             path = "/output/entry.txt"
         elif folder:
+            os.makedirs(folder, exist_ok=True)
             path = os.path.join(folder, "entry.txt")
         else:
             path = "entry.txt"
